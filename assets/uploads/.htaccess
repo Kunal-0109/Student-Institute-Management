@@ -1,0 +1,30 @@
+# ============================================================
+# SECURITY: Prevent execution of any script in the uploads folder.
+# Even though FileUploader.php strictly validates MIME types and
+# generates random filenames, this is critical defense-in-depth:
+# if a malicious file ever slipped through, it could never be
+# executed as PHP/CGI by the web server.
+# ============================================================
+
+# Disable script execution entirely
+<FilesMatch "\.(php|php\d?|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Belt-and-suspenders for older Apache (2.2) syntax
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|php\d?|phtml|pl|py|jsp|asp|sh|cgi)$">
+        Order Deny,Allow
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# Explicitly turn off PHP engine for this directory (if mod_php is used)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+Options -ExecCGI -Indexes

@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.local
+
+# Uploaded user content (keep folder structure, ignore actual files)
+assets/uploads/profiles/*
+assets/uploads/fees/*
+assets/uploads/documents/*
+!assets/uploads/profiles/.gitkeep
+!assets/uploads/fees/.gitkeep
+!assets/uploads/documents/.gitkeep
+
+# Logs
+*.log
+error_log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependency directories (if Composer is added later)
+/vendor/
+composer.lock

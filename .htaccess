@@ -1,0 +1,41 @@
+# ============================================================
+# Root .htaccess — Apache configuration for the SMS application.
+# Assumes mod_rewrite and mod_headers are enabled.
+# ============================================================
+
+# Never list directory contents
+Options -Indexes
+
+# Protect sensitive file types from direct download, no matter where they sit
+<FilesMatch "\.(sql|env|log|md|gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Block all access to dotfiles (.env, .git, etc.)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to the /core, /config, and /database folders.
+    # These contain PHP classes and credentials with no business being
+    # requested directly over HTTP - they're only ever `require`d by
+    # other PHP scripts.
+    RewriteRule ^(core|config|database)/ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP hardening (only takes effect if mod_php / php_value is permitted here)
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag expose_php off
+    php_value session.cookie_httponly 1
+    php_value session.cookie_samesite Lax
+</IfModule>
