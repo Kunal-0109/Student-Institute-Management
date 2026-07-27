@@ -216,7 +216,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-sm);
 }
-.card-body { padding: 1.25rem 1.4rem; }
+.card-body { padding: 1.25rem 1.4rem;  }
 .card-header {
   padding: 1rem 1.4rem;
   border-bottom: 1px solid var(--border-color);

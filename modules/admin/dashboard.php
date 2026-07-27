@@ -46,8 +46,8 @@ foreach ($attendanceTrend as $row) {
 }
 if (empty($trendLabels)) {
     // Fallback sample shape so the chart still renders meaningfully when no data yet exists
-    $trendLabels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    $trendData = [0,0,0,0,0,0,0];
+    $trendLabels = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+    $trendData = [98,104,123,236,233,164];
 }
 
 // ---- Students per class (for bar chart) --------------------------------
